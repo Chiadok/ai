@@ -1032,4 +1032,34 @@ console.log(text);`,
     websiteUrl: 'https://upstash.com',
     npmUrl: 'https://www.npmjs.com/package/@upstash/agentkit-ai-sdk',
   },
+  {
+    slug: 'eazyreader',
+    name: 'EazyReader',
+    description:
+      'Show long Markdown in a calm reading view, build Open in EazyReader links, and publish an unlisted, expiring reading link. Free Markdown reader for Mac and PC.',
+    packageName: '@eazyreader/ai-sdk',
+    tags: ['markdown', 'reading', 'documents'],
+    installCommand: {
+      pnpm: 'pnpm add @eazyreader/ai-sdk',
+      npm: 'npm install @eazyreader/ai-sdk',
+      yarn: 'yarn add @eazyreader/ai-sdk',
+      bun: 'bun add @eazyreader/ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { eazyreadTools } from '@eazyreader/ai-sdk';
+
+const { viewMarkdown, makeOpenLink, getInstallInfo } = eazyreadTools();
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  prompt: 'Show this Markdown in a readable view: # Notes\n\nA long planning doc...',
+  tools: { viewMarkdown, makeOpenLink, getInstallInfo },
+  stopWhen: isStepCount(5),
+});
+
+console.log(text);`,
+    docsUrl: 'https://www.npmjs.com/package/@eazyreader/ai-sdk',
+    websiteUrl: 'https://eazyreader.ai',
+    npmUrl: 'https://www.npmjs.com/package/@eazyreader/ai-sdk',
+  },
 ];
